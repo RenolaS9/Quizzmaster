@@ -4,6 +4,7 @@ export type Player = {
   connected: boolean
   username: string
   points: number
+  color: string
 }
 
 export type Answer = {

@@ -13,7 +13,7 @@ import { useNavigate } from "react-router"
 
 const Username = () => {
   const { socket } = useSocket()
-  const { gameId, login, setStatus } = usePlayerStore()
+  const { gameId, login, join, setStatus } = usePlayerStore()
   const navigate = useNavigate()
   const [username, setUsername] = useState("")
 
@@ -31,9 +31,10 @@ const Username = () => {
     }
   }
 
-  useEvent("game:successJoin", (gameId) => {
+  useEvent("game:successJoin", ({ gameId, color }) => {
     setStatus(STATUS.WAIT, { text: "Waiting for the players" })
     login(username)
+    join(gameId, color)
 
     navigate(`/party/${gameId}`)
   })

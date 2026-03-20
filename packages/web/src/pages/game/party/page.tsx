@@ -10,14 +10,19 @@ import {
   isKeyOf,
 } from "@rahoot/web/features/game/utils/constants"
 import toast from "react-hot-toast"
+import { useEffect } from "react"
 import { useNavigate, useParams } from "react-router"
 
 const PlayerGamePage = () => {
   const navigate = useNavigate()
-  const { socket } = useSocket()
+  const { socket, connect } = useSocket()
   const { gameId: gameIdParam }: { gameId?: string } = useParams()
   const { status, setPlayer, setGameId, setStatus, reset } = usePlayerStore()
   const { setQuestionStates } = useQuestionStore()
+
+  useEffect(() => {
+    connect()
+  }, [connect])
 
   useEvent("connect", () => {
     if (gameIdParam) {
@@ -30,7 +35,7 @@ const PlayerGamePage = () => {
     ({ gameId, status, player, currentQuestion }) => {
       setGameId(gameId)
       setStatus(status.name, status.data)
-      setPlayer(player)
+      setPlayer({ username: player.username, points: player.points, color: player.color })
       setQuestionStates(currentQuestion)
     },
   )

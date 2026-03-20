@@ -8,6 +8,7 @@ import { create } from "zustand"
 type PlayerState = {
   username?: string
   points?: number
+  color?: string
 }
 
 type PlayerStore<T> = {
@@ -44,10 +45,10 @@ export const usePlayerStore = create<PlayerStore<StatusDataMap>>((set) => ({
       player: { ...state.player, username },
     })),
 
-  join: (gameId) => {
+  join: (gameId, color) => {
     set((state) => ({
       gameId,
-      player: { ...state.player, points: 0 },
+      player: { ...state.player, points: 0, color },
     }))
   },
 

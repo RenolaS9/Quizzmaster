@@ -3,6 +3,7 @@ import PlayerAuthPage from "@rahoot/web/pages/game/auth/page"
 import { GameLayout } from "@rahoot/web/pages/game/layout"
 import { createBrowserRouter, RouterProvider } from "react-router"
 import AuthManagerPage from "./pages/game/auth/manager/page"
+import DisplayPage from "./pages/game/display/page"
 import ManagerGamePage from "./pages/game/party/manager/page"
 import PlayerGamePage from "./pages/game/party/page"
 
@@ -24,6 +25,10 @@ const router = createBrowserRouter([
             element: <AuthManagerPage />,
           },
         ],
+      },
+      {
+        path: "/display",
+        element: <DisplayPage />,
       },
       {
         path: "/party/:gameId",

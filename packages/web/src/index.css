@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #ff9900;
-  --color-secondary: #1a140b;
+  --color-primary: #7d9e7a;
+  --color-secondary: #2d4a2d;
+  --color-gold: #c9a84c;
+  --color-cream: #f5f0e8;
 }
 
 button:not(:disabled),

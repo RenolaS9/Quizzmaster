@@ -1,5 +1,4 @@
 import type { Status } from "@rahoot/common/types/game/status"
-import background from "@rahoot/web/assets/background.webp"
 import Button from "@rahoot/web/features/game/components/Button"
 import Loader from "@rahoot/web/features/game/components/Loader"
 import {
@@ -49,13 +48,7 @@ const GameWrapper = ({ children, statusName, onNext, manager }: Props) => {
 
   return (
     <section className="relative min-h-dvh flex">
-      <div className="fixed top-0 left-0 h-full w-full">
-        <img
-          className="pointer-events-none h-full w-full object-cover"
-          src={background}
-          alt="background"
-        />
-      </div>
+      <div className="fixed top-0 left-0 h-full w-full bg-gradient-to-br from-[#1a2e1a] via-[#243d24] to-[#1a2e1a]" />
 
       <div className="z-10 flex flex-1 w-full flex-col justify-between">
         {!isConnected && !statusName ? (

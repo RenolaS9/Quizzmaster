@@ -70,9 +70,15 @@ const Leaderboard = ({ data: { oldLeaderboard, leaderboard } }: Props) => {
                   damping: 25,
                 },
               }}
-              className="bg-primary flex w-full justify-between rounded-md p-3 text-2xl font-bold text-white"
+              className="bg-primary flex w-full items-center justify-between rounded-md p-3 text-2xl font-bold text-white"
             >
-              <span className="drop-shadow-md">{username}</span>
+              <span className="flex items-center gap-3 drop-shadow-md">
+                <span
+                  className="h-5 w-5 shrink-0 rounded-full border-2 border-white/40"
+                  style={{ backgroundColor: displayedLeaderboard.find(p => p.id === id)?.color ?? "#7d9e7a" }}
+                />
+                {username}
+              </span>
               {isAnimating ? (
                 <AnimatedPoints
                   from={oldLeaderboard.find((u) => u.id === id)?.points || 0}

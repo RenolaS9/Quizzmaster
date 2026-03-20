@@ -1,168 +1,93 @@
-<p align="center">
-  <img width="450" height="120" align="center" src="https://raw.githubusercontent.com/Ralex91/Rahoot/main/.github/logo.svg">
-  <br>
-  <div align="center">
-    <img alt="Visitor Badge" src="https://api.visitorbadge.io/api/visitors?path=https://github.com/Ralex91/Rahoot/edit/main/README.md&countColor=%2337d67a">
-    <img src="https://img.shields.io/docker/pulls/ralex91/rahoot?style=for-the-badge&color=37d67a" alt="Docker Pulls">
-  </div>
-</p>
+# Quizzmaster
 
-## 🧩 What is this project?
+A heavily customised fork of [Rahoot](https://github.com/Ralex91/Rahoot) — itself an open-source Kahoot! clone — built for **Luule's 60th birthday party** ("Luulikus maximus"). Most of the core game engine comes from Rahoot; everything listed below was added or changed on top of it.
 
-Rahoot is a straightforward and open-source clone of the Kahoot! platform, allowing users to host it on their own server for smaller events.
+---
 
-> ⚠️ This project is still under development, please report any bugs or suggestions in the [issues](https://github.com/Ralex91/Rahoot/issues)
+## What's different from Rahoot
 
-<p align="center">
-  <img width="30%" src="https://raw.githubusercontent.com/Ralex91/Rahoot/main/.github/preview1.jpg" alt="Login">
-  <img width="30%" src="https://raw.githubusercontent.com/Ralex91/Rahoot/main/.github/preview2.jpg" alt="Manager Dashboard">
-  <img width="30%" src="https://raw.githubusercontent.com/Ralex91/Rahoot/main/.github/preview3.jpg" alt="Question Screen">
-</p>
+### Theme & branding
+- Sage green / warm cream / gold colour palette (`#7d9e7a`, `#f5f0e8`, `#c9a84c`)
+- Dark forest gradient background instead of a static image
+- "Luulikus maximus 🎂" title replaces the Rahoot logo
 
-## ⚙️ Prerequisites
+### Quiz editor
+- Full in-browser quiz editor (create, edit, delete quizzes without touching JSON)
+- 4-step animated question wizard: question text → image → answers → timing
+- Image upload: drag/drop or file picker — images are stored on the server under `config/images/` and served via nginx
+- Generic ALL-CAPS category detection: any question prefixed with `CATEGORY: text` automatically gets a coloured badge (e.g. `TRIVIA: Who invented...`)
 
-Choose one of the following deployment methods:
+### Multiple simultaneous games
+- Run several games at the same time from one server
+- Active games panel on the manager dashboard — jump straight to any game's control view or open the display screen
+- Any game can be controlled from a different device using the manager password as a fallback credential
 
-### Without Docker
+### Spectator / display mode (`/display?pin=XXXX`)
+- Big-screen view that mirrors game state without controls
+- Shows QR code + player lobby; follows the game as it progresses
+- Designed to run on a projector or TV while the game master uses a phone
 
-- Node.js : version 22 or higher
-- PNPM : Learn more about [here](https://pnpm.io/)
+### Player lobby improvements
+- Players see who has already joined (live animated roster)
+- Late joiners immediately see the existing roster
+- Disconnected players can rejoin a game in progress
+- Closing a tab before the game starts removes you from the lobby cleanly
 
-### With Docker
+### Manager quality-of-life
+- Password saved to `localStorage` — auto-login on return visits
+- "pelinjohtaja →" link on the home page for quick manager access
+- Control tab reconnects automatically if the connection drops (30-second grace period before a game is considered abandoned)
+- Multiple manager tabs for the same game stay in sync; closing one doesn't kill the game
 
-- Docker and Docker Compose
+### Scoring
+- Streak bonuses: consecutive correct answers award extra points (🔥 badges)
+- Full leaderboard shown at game end, not just the top 3
+- Results saved to `config/results/` as JSON; viewable from the manager dashboard
+- Birthday-themed confetti (green / gold) on the podium screen
 
-## 📖 Getting Started
+---
 
-Choose your deployment method:
+## Getting started
 
-### 🐳 Using Docker (Recommended)
-
-Using Docker Compose (recommended):
-You can find the docker compose configuration in the repository:
-[docker-compose.yml](/compose.yml)
+### With Docker (recommended)
 
 ```bash
+git clone https://github.com/RenolaS9/Quizzmaster.git
+cd Quizzmaster
+cp compose.yml docker-compose.yml   # edit ports / paths as needed
 docker compose up -d
 ```
 
-Or using Docker directly:
+The app is available at http://localhost:3000 (or whichever port you configure).
 
-```bash
-docker run -d \
-  -p 3000:3000 \
-  -v ./config:/app/config \
-  ralex91/rahoot:latest
-```
+### Configuration
 
-**Configuration Volume:**
-The `-v ./config:/app/config` option mounts a local `config` folder to persist your game settings and quizzes. This allows you to:
-
-- Edit your configuration files directly on your host machine
-- Keep your settings when updating the container
-- Easily backup your quizzes and game configuration
-
-The folder will be created automatically on first run with an example quiz to get you started.
-
-The application will be available at http://localhost:3000
-
-### 🛠️ Without Docker
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/Ralex91/Rahoot.git
-cd ./Rahoot
-```
-
-2. Install dependencies:
-
-```bash
-pnpm install
-```
-
-3. Build and start the application:
-
-```bash
-# Development mode
-pnpm run dev
-
-# Production mode
-pnpm run build
-pnpm start
-```
-
-## ⚙️ Configuration
-
-The configuration is split into two main parts:
-
-### 1. Game Configuration (`config/game.json`)
-
-Main game settings:
-
+**`config/game.json`** — created automatically on first run:
 ```json
 {
   "managerPassword": "PASSWORD"
 }
 ```
+Change `managerPassword` before use — the default value intentionally blocks manager access.
 
-Options:
+**Quizzes** live in `config/quizz/*.json` and can also be created/edited entirely from the manager UI.
 
-- `managerPassword`: The master password for accessing the manager interface. **Must be changed from the default `"PASSWORD"` value**, otherwise manager access is blocked.
+**Uploaded images** are stored in `config/images/` and served at `/images/<filename>`.
 
-### 2. Quiz Configuration (`config/quizz/*.json`)
+---
 
-Create your quiz files in the `config/quizz/` directory. You can have multiple quiz files and select which one to use when starting a game.
+## Running without Docker
 
-Example quiz configuration (`config/quizz/example.json`):
-
-```json
-{
-  "subject": "Example Quiz",
-  "questions": [
-    {
-      "question": "What is the correct answer?",
-      "answers": ["No", "Yes", "No", "No"],
-      "image": "https://images.unsplash.com/....",
-      "solution": 1,
-      "cooldown": 5,
-      "time": 15
-    }
-  ]
-}
+```bash
+pnpm install
+pnpm run dev      # development
+pnpm run build && pnpm start  # production
 ```
 
-Quiz Options:
+Requires Node.js 22+ and pnpm.
 
-- `subject`: Title/topic of the quiz
-- `questions`: Array of question objects containing:
-  - `question`: The question text
-  - `answers`: Array of possible answers (2-4 options)
-  - `image`: Optional URL for an image displayed with the question
-  - `video`: Optional URL for a video displayed with the question
-  - `audio`: Optional URL for an audio played during the question
-  - `solution`: Index of correct answer (0-based)
-  - `cooldown`: Time in seconds before showing the question
-  - `time`: Time in seconds allowed to answer
+---
 
-## 🎮 How to Play
+## Credits
 
-1. Access the manager interface at http://localhost:3000/manager
-2. Enter the manager password (defined in `config/game.json`)
-3. Share the game URL (http://localhost:3000) and room code with participants
-4. Wait for players to join
-5. Click the start button to begin the game
-
-## 📝 Contributing
-
-1. Fork the repository
-2. Create a new branch (e.g., `feat/my-feature`)
-3. Make your changes
-4. Create a pull request
-5. Wait for review and merge
-
-For bug reports or feature requests, please [create an issue](https://github.com/Ralex91/Rahoot/issues).
-
-## ⭐ Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=Ralex91/Rahoot&type=date&legend=bottom-right)](https://www.star-history.com/#Ralex91/Rahoot&type=date&legend=bottom-right)
+Built on top of [Rahoot](https://github.com/Ralex91/Rahoot) by [@Ralex91](https://github.com/Ralex91), which is an open-source Kahoot! clone. The socket/game engine, monorepo structure, and base UI components all originate from that project. Everything described in "What's different" above was added for this fork.

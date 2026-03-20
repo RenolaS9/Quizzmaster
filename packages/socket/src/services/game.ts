@@ -1,5 +1,12 @@
 import { Answer, Player, Quizz } from "@rahoot/common/types/game"
+
+const PLAYER_COLORS = [
+  "#e74c3c", "#3498db", "#f39c12", "#9b59b6", "#1abc9c",
+  "#e67e22", "#e91e63", "#00bcd4", "#8bc34a", "#ff5722",
+  "#795548", "#607d8b",
+]
 import { Server, Socket } from "@rahoot/common/types/game/socket"
+import Config from "@rahoot/socket/services/config"
 import { Status, STATUS, StatusDataMap } from "@rahoot/common/types/game/status"
 import { usernameValidator } from "@rahoot/common/validators/auth"
 import Registry from "@rahoot/socket/services/registry"
@@ -29,6 +36,7 @@ class Game {
 
   leaderboard: Player[]
   tempOldLeaderboard: Player[] | null
+  private streaks: Map<string, number>
 
   quizz: Quizz
   players: Player[]
@@ -43,6 +51,8 @@ class Game {
     active: boolean
     ms: number
   }
+
+  private managerResetTimeout: ReturnType<typeof setTimeout> | null = null
 
   constructor(io: Server, socket: Socket, quizz: Quizz) {
     if (!io) {
@@ -65,6 +75,7 @@ class Game {
 
     this.leaderboard = []
     this.tempOldLeaderboard = null
+    this.streaks = new Map()
 
     this.players = []
 
@@ -97,6 +108,13 @@ class Game {
     console.log(
       `New game created: ${roomInvite} subject: ${this.quizz.subject}`,
     )
+  }
+
+  broadcastLobby() {
+    const roster = this.players
+      .filter((p) => p.connected)
+      .map((p) => ({ username: p.username, color: p.color }))
+    this.io.to(this.gameId).emit("game:lobby", roster)
   }
 
   broadcastStatus<T extends Status>(status: T, data: StatusDataMap[T]) {
@@ -148,14 +166,16 @@ class Game {
       connected: true,
       username,
       points: 0,
+      color: PLAYER_COLORS[this.players.length % PLAYER_COLORS.length],
     }
 
     this.players.push(playerData)
 
     this.io.to(this.manager.id).emit("manager:newPlayer", playerData)
     this.io.to(this.gameId).emit("game:totalPlayers", this.players.length)
+    this.broadcastLobby()
 
-    socket.emit("game:successJoin", this.gameId)
+    socket.emit("game:successJoin", { gameId: this.gameId, color: playerData.color })
   }
 
   kickPlayer(socket: Socket, playerId: string) {
@@ -179,6 +199,7 @@ class Game {
     this.io.to(this.manager.id).emit("manager:playerKicked", player.id)
 
     this.io.to(this.gameId).emit("game:totalPlayers", this.players.length)
+    this.broadcastLobby()
   }
 
   reconnect(socket: Socket) {
@@ -192,22 +213,21 @@ class Game {
     }
   }
 
+  reconnectAsManager(socket: Socket) {
+    return this.reconnectManager(socket)
+  }
+
   private reconnectManager(socket: Socket) {
-    if (this.manager.connected) {
-      socket.emit("game:reset", "Manager already connected")
-
-      return
-    }
-
+    this.cancelManagerReset()
     socket.join(this.gameId)
     this.manager.id = socket.id
     this.manager.connected = true
 
     const status = this.managerStatus ||
-      this.lastBroadcastStatus || {
-        name: STATUS.WAIT,
-        data: { text: "Waiting for players" },
-      }
+      this.lastBroadcastStatus ||
+      (this.started
+        ? { name: STATUS.WAIT, data: { text: "Waiting for players" } }
+        : { name: STATUS.SHOW_ROOM, data: { text: this.quizz.subject, inviteCode: this.inviteCode } })
 
     socket.emit("manager:successReconnect", {
       gameId: this.gameId,
@@ -266,9 +286,23 @@ class Game {
       player: {
         username: player.username,
         points: player.points,
+        color: player.color,
       },
     })
-    socket.emit("game:totalPlayers", this.players.length)
+    const connectedCount = this.players.filter((p) => p.connected).length
+    socket.emit("game:totalPlayers", connectedCount)
+
+    if (!this.started) {
+      // Re-announce to manager so they reappear in the lobby list
+      this.io.to(this.manager.id).emit("manager:newPlayer", player)
+      this.io.to(this.gameId).emit("game:totalPlayers", connectedCount)
+      this.broadcastLobby()
+    } else {
+      socket.emit("game:lobby", this.players
+        .filter((p) => p.connected)
+        .map((p) => ({ username: p.username, color: p.color })))
+    }
+
     console.log(
       `Player ${player.username} reconnected to game ${this.inviteCode}`,
     )
@@ -300,6 +334,18 @@ class Game {
 
   abortCooldown() {
     this.cooldown.active &&= false
+  }
+
+  scheduleManagerReset(onReset: () => void, delayMs = 30_000) {
+    this.cancelManagerReset()
+    this.managerResetTimeout = setTimeout(onReset, delayMs)
+  }
+
+  cancelManagerReset() {
+    if (this.managerResetTimeout !== null) {
+      clearTimeout(this.managerResetTimeout)
+      this.managerResetTimeout = null
+    }
   }
 
   async start(socket: Socket) {
@@ -416,12 +462,24 @@ class Game {
           ? playerAnswer.answerId === question.solution
           : false
 
-        const points =
+        let points =
           playerAnswer && isCorrect ? Math.round(playerAnswer.points) : 0
 
-        player.points += points
+        // Streak tracking and bonus
+        if (isCorrect) {
+          const newStreak = (this.streaks.get(player.id) || 0) + 1
+          this.streaks.set(player.id, newStreak)
+          if (newStreak >= 2) {
+            points += (newStreak - 1) * 50
+          }
+        } else {
+          this.streaks.set(player.id, 0)
+        }
 
-        return { ...player, lastCorrect: isCorrect, lastPoints: points }
+        player.points += points
+        const streak = this.streaks.get(player.id) || 0
+
+        return { ...player, lastCorrect: isCorrect, lastPoints: points, lastStreak: streak }
       })
       .sort((a, b) => b.points - a.points)
 
@@ -431,13 +489,21 @@ class Game {
       const rank = index + 1
       const aheadPlayer = sortedPlayers[index - 1]
 
+      let message = player.lastCorrect ? "Oikein!" : "Väärin"
+      if (player.lastCorrect && player.lastStreak >= 5) message = "Tulessa! 🔥🔥🔥"
+      else if (player.lastCorrect && player.lastStreak >= 3) message = "Häkellyttävää! 🔥🔥"
+      else if (player.lastCorrect && player.lastStreak >= 2) message = `${player.lastStreak}x peräkkäin! 🔥`
+
       this.sendStatus(player.id, STATUS.SHOW_RESULT, {
         correct: player.lastCorrect,
-        message: player.lastCorrect ? "Nice!" : "Too bad",
+        message,
         points: player.lastPoints,
         myPoints: player.points,
         rank,
         aheadOfMe: aheadPlayer ? aheadPlayer.username : null,
+        correctAnswer: question.solution,
+        answers: question.answers,
+        streak: player.lastStreak,
       })
     })
 
@@ -523,9 +589,17 @@ class Game {
     if (isLastRound) {
       this.started = false
 
+      Config.saveResults({
+        gameId: this.gameId,
+        subject: this.quizz.subject,
+        date: new Date().toISOString(),
+        leaderboard: this.leaderboard,
+      })
+
       this.broadcastStatus(STATUS.FINISHED, {
         subject: this.quizz.subject,
         top: this.leaderboard.slice(0, 3),
+        leaderboard: this.leaderboard,
       })
 
       return

@@ -35,9 +35,12 @@ export type CommonStatusDataMap = {
     myPoints: number
     rank: number
     aheadOfMe: string | null
+    correctAnswer: number
+    answers: string[]
+    streak: number
   }
   WAIT: { text: string }
-  FINISHED: { subject: string; top: Player[] }
+  FINISHED: { subject: string; top: Player[]; leaderboard: Player[] }
 }
 
 type ManagerExtraStatus = {

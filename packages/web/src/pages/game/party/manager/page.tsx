@@ -11,25 +11,32 @@ import {
   isKeyOf,
 } from "@rahoot/web/features/game/utils/constants"
 import toast from "react-hot-toast"
+import { useEffect } from "react"
 import { useNavigate, useParams } from "react-router"
 
 const ManagerGamePage = () => {
   const navigate = useNavigate()
   const { gameId: gameIdParam }: { gameId?: string } = useParams()
-  const { socket } = useSocket()
+  const { socket, connect } = useSocket()
   const { gameId, status, setGameId, setStatus, setPlayers, reset } =
     useManagerStore()
   const { setQuestionStates } = useQuestionStore()
 
+  // Emit manager:reconnect on connect (or immediately if already connected).
+  // This covers: fresh tab, same-tab navigation, and socket auto-reconnect.
+  useEffect(() => {
+    if (!gameIdParam) return
+    connect()
+    const password = localStorage.getItem("manager:password") ?? undefined
+    const emit = () => socket?.emit("manager:reconnect", { gameId: gameIdParam, password })
+    socket?.on("connect", emit)
+    if (socket?.connected) emit()
+    return () => { socket?.off("connect", emit) }
+  }, [socket, connect, gameIdParam])
+
   useEvent("game:status", ({ name, data }) => {
     if (name in GAME_STATE_COMPONENTS_MANAGER) {
       setStatus(name, data)
-    }
-  })
-
-  useEvent("connect", () => {
-    if (gameIdParam) {
-      socket?.emit("manager:reconnect", { gameId: gameIdParam })
     }
   })
 

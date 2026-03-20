@@ -7,6 +7,7 @@ import {
 } from "@rahoot/web/features/game/utils/constants"
 import useScreenSize from "@rahoot/web/hooks/useScreenSize"
 import clsx from "clsx"
+import { motion } from "motion/react"
 import { useEffect, useState } from "react"
 import ReactConfetti from "react-confetti"
 import useSound from "use-sound"
@@ -61,7 +62,9 @@ const usePodiumAnimation = (topLength: number) => {
   return apparition
 }
 
-const Podium = ({ data: { subject, top } }: Props) => {
+const CONFETTI_COLORS = ["#7d9e7a", "#c9a84c", "#f5f0e8", "#4a7c59", "#e8d5a3", "#ffffff"]
+
+const Podium = ({ data: { subject, top, leaderboard } }: Props) => {
   const apparition = usePodiumAnimation(top.length)
 
   const { width, height } = useScreenSize()
@@ -73,6 +76,7 @@ const Podium = ({ data: { subject, top } }: Props) => {
           width={width}
           height={height}
           className="h-full w-full"
+          colors={CONFETTI_COLORS}
         />
       )}
 
@@ -178,6 +182,28 @@ const Podium = ({ data: { subject, top } }: Props) => {
             </div>
           )}
         </div>
+      {leaderboard.length > 3 && apparition >= 4 && (
+        <div className="z-10 w-full max-w-xl mx-auto px-4 pb-6 space-y-1">
+          {leaderboard.slice(3).map((player, i) => (
+            <motion.div
+              key={player.id}
+              initial={{ opacity: 0, x: -40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.12, type: "spring", stiffness: 300, damping: 25 }}
+              className="flex items-center justify-between rounded-md bg-white/10 px-4 py-2 text-white"
+            >
+              <span className="flex items-center gap-2 font-bold text-[#f5f0e8]">
+                <span
+                  className="h-4 w-4 shrink-0 rounded-full border-2 border-white/30"
+                  style={{ backgroundColor: player.color }}
+                />
+                #{i + 4} {player.username}
+              </span>
+              <span className="text-[#c9a84c] font-semibold">{player.points} pts</span>
+            </motion.div>
+          ))}
+        </div>
+      )}
       </section>
     </>
   )

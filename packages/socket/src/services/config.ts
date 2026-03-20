@@ -1,4 +1,5 @@
 import { QuizzWithId } from "@rahoot/common/types/game"
+import { ResultEntry } from "@rahoot/common/types/game/socket"
 import fs from "fs"
 import { resolve } from "path"
 
@@ -91,6 +92,54 @@ class Config {
     }
 
     return {}
+  }
+
+  static saveQuizz(id: string, data: object) {
+    const dir = getPath("quizz")
+
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir)
+    }
+
+    fs.writeFileSync(getPath(`quizz/${id}.json`), JSON.stringify(data, null, 2))
+  }
+
+  static deleteQuizz(id: string) {
+    const path = getPath(`quizz/${id}.json`)
+
+    if (fs.existsSync(path)) {
+      fs.unlinkSync(path)
+    }
+  }
+
+  static saveResults(data: ResultEntry) {
+    const dir = getPath("results")
+
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir)
+    }
+
+    const filename = `${data.date.replace(/[:.]/g, "-")}-${data.gameId.slice(0, 8)}.json`
+    fs.writeFileSync(getPath(`results/${filename}`), JSON.stringify(data, null, 2))
+  }
+
+  static getResults(): ResultEntry[] {
+    const dir = getPath("results")
+
+    if (!fs.existsSync(dir)) {
+      return []
+    }
+
+    try {
+      return fs
+        .readdirSync(dir)
+        .filter((f) => f.endsWith(".json"))
+        .map((f) => JSON.parse(fs.readFileSync(getPath(`results/${f}`), "utf-8")) as ResultEntry)
+        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    } catch (error) {
+      console.error("Failed to read results:", error)
+      return []
+    }
   }
 
   static quizz() {

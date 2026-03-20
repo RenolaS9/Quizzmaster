@@ -7,6 +7,7 @@ import {
 import { useManagerStore } from "@rahoot/web/features/game/stores/manager"
 import { useState } from "react"
 import QRCode from "react-qr-code"
+import { Link } from "react-router"
 
 type Props = {
   data: ManagerStatusDataMap["SHOW_ROOM"]
@@ -80,14 +81,31 @@ const Room = ({ data: { text, inviteCode } }: Props) => {
         </span>
       </div>
 
+      <div className="mb-4 flex items-center gap-3 rounded-md bg-white/10 px-4 py-3">
+        <QRCode
+          value={`${webUrl}/display?pin=${inviteCode}`}
+          className="h-16 w-16 shrink-0 rounded bg-white p-1"
+        />
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-widest text-white/50">Näyttötila</p>
+          <p className="font-mono text-sm font-bold text-white break-all">
+            {webUrl}/display?pin={inviteCode}
+          </p>
+        </div>
+      </div>
+
       <div className="flex flex-wrap gap-3">
         {playerList.map((player) => (
           <div
             key={player.id}
-            className="shadow-inset bg-primary rounded-md px-4 py-3 font-bold text-white"
+            className="shadow-inset flex items-center gap-2 rounded-md bg-white/15 px-4 py-3 font-bold text-white"
             onClick={handleKick(player.id)}
           >
-            <span className="cursor-pointer text-3xl drop-shadow-md hover:line-through">
+            <span
+              className="h-4 w-4 shrink-0 rounded-full border-2 border-white/40"
+              style={{ backgroundColor: player.color }}
+            />
+            <span className="cursor-pointer text-2xl drop-shadow-md hover:line-through">
               {player.username}
             </span>
           </div>

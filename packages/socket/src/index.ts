@@ -4,7 +4,10 @@ import Config from "@rahoot/socket/services/config"
 import Game from "@rahoot/socket/services/game"
 import Registry from "@rahoot/socket/services/registry"
 import { withGame } from "@rahoot/socket/utils/game"
+import fs from "fs"
+import { resolve } from "path"
 import { Server as ServerIO } from "socket.io"
+import { v4 as uuidv4 } from "uuid"
 
 const WS_PORT = 3001
 
@@ -35,12 +38,26 @@ io.on("connection", (socket) => {
     socket.emit("game:reset", "Game not found")
   })
 
-  socket.on("manager:reconnect", ({ gameId }) => {
-    const game = registry.getManagerGame(gameId, socket.handshake.auth.clientId)
+  socket.on("manager:reconnect", ({ gameId, password }) => {
+    // Primary: match by clientId (same browser/device)
+    let game = registry.getManagerGame(gameId, socket.handshake.auth.clientId)
+
+    // Fallback: match by password (different device / different clientId)
+    if (!game && password) {
+      try {
+        const config = Config.game()
+        if (password === config.managerPassword) {
+          const foundGame = registry.getGameById(gameId)
+          if (foundGame) {
+            foundGame.reconnectAsManager(socket)
+            return
+          }
+        }
+      } catch {}
+    }
 
     if (game) {
       game.reconnect(socket)
-
       return
     }
 
@@ -64,6 +81,13 @@ io.on("connection", (socket) => {
       }
 
       socket.emit("manager:quizzList", Config.quizz())
+      socket.emit("manager:activeGames", registry.getAllGames().map((g) => ({
+        gameId: g.gameId,
+        inviteCode: g.inviteCode,
+        subject: g.quizz.subject,
+        players: g.players.filter((p) => p.connected).length,
+        started: g.started,
+      })))
     } catch (error) {
       console.error("Failed to read game config:", error)
       socket.emit("manager:errorMessage", "Failed to read game config")
@@ -82,6 +106,40 @@ io.on("connection", (socket) => {
 
     const game = new Game(io, socket, quizz)
     registry.addGame(game)
+  })
+
+  socket.on("spectator:join", (inviteCode) => {
+    const game = registry.getGameByInviteCode(inviteCode)
+
+    if (!game) {
+      socket.emit("game:errorMessage", "Game not found")
+      return
+    }
+
+    socket.join(game.gameId)
+
+    const status = game.started
+      ? game.lastBroadcastStatus
+      : { name: "SHOW_ROOM", data: { text: game.quizz.subject, inviteCode: game.inviteCode } }
+
+    socket.emit("spectator:success", {
+      gameId: game.gameId,
+      inviteCode: game.inviteCode,
+      status,
+    })
+
+    socket.emit("game:lobby", game.players
+      .filter((p) => p.connected)
+      .map((p) => ({ username: p.username, color: p.color })))
+  })
+
+  socket.on("game:requestLobby", () => {
+    const game = registry.getGameByPlayerSocketId(socket.id)
+    if (game) {
+      socket.emit("game:lobby", game.players
+        .filter((p) => p.connected)
+        .map((p) => ({ username: p.username, color: p.color })))
+    }
   })
 
   socket.on("player:join", (inviteCode) => {
@@ -134,6 +192,52 @@ io.on("connection", (socket) => {
     withGame(gameId, socket, (game) => game.showLeaderboard()),
   )
 
+  socket.on("manager:getResults", () => {
+    socket.emit("manager:results", Config.getResults())
+  })
+
+  socket.on("manager:getActiveGames", () => {
+    const games = registry.getAllGames().map((g) => ({
+      gameId: g.gameId,
+      inviteCode: g.inviteCode,
+      subject: g.quizz.subject,
+      players: g.players.filter((p) => p.connected).length,
+      started: g.started,
+    }))
+    socket.emit("manager:activeGames", games)
+  })
+
+  socket.on("manager:saveQuizz", ({ id, quizz }) => {
+    Config.saveQuizz(id, quizz)
+    socket.emit("manager:quizzList", Config.quizz())
+  })
+
+  socket.on("manager:deleteQuizz", ({ id }) => {
+    Config.deleteQuizz(id)
+    socket.emit("manager:quizzList", Config.quizz())
+  })
+
+  socket.on("manager:uploadImage", ({ filename, base64 }) => {
+    try {
+      const inContainerPath = process.env.CONFIG_PATH
+      const dir = inContainerPath
+        ? resolve(inContainerPath, "images")
+        : resolve(process.cwd(), "../../config/images")
+
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
+
+      const ext = filename.split(".").pop()?.toLowerCase() ?? "jpg"
+      const safe = ["jpg", "jpeg", "png", "gif", "webp", "avif"].includes(ext) ? ext : "jpg"
+      const name = `${uuidv4()}.${safe}`
+      const data = base64.replace(/^data:image\/[a-z]+;base64,/, "")
+      fs.writeFileSync(resolve(dir, name), Buffer.from(data, "base64"))
+
+      socket.emit("manager:imageUploaded", { url: `/images/${name}` })
+    } catch (err) {
+      console.error("Image upload failed:", err)
+    }
+  })
+
   socket.on("disconnect", () => {
     console.log(`A user disconnected : ${socket.id}`)
 
@@ -143,14 +247,15 @@ io.on("connection", (socket) => {
       managerGame.manager.connected = false
       registry.markGameAsEmpty(managerGame)
 
-      if (!managerGame.started) {
-        console.log("Reset game (manager disconnected)")
+      // Give a 30-second grace period before resetting — another manager tab
+      // may still be open (or the manager may quickly reconnect).
+      managerGame.scheduleManagerReset(() => {
+        if (managerGame.manager.connected) return
+        console.log("Reset game (manager disconnected, no reconnect)")
         managerGame.abortCooldown()
         io.to(managerGame.gameId).emit("game:reset", "Manager disconnected")
         registry.removeGame(managerGame.gameId)
-
-        return
-      }
+      })
     }
 
     const game = registry.getGameByPlayerSocketId(socket.id)
@@ -166,12 +271,14 @@ io.on("connection", (socket) => {
     }
 
     if (!game.started) {
-      game.players = game.players.filter((p) => p.id !== socket.id)
+      // Keep the player in the array so they can reconnect; just mark offline
+      player.connected = false
 
       io.to(game.manager.id).emit("manager:removePlayer", player.id)
-      io.to(game.gameId).emit("game:totalPlayers", game.players.length)
+      io.to(game.gameId).emit("game:totalPlayers", game.players.filter((p) => p.connected).length)
+      game.broadcastLobby()
 
-      console.log(`Removed player ${player.username} from game ${game.gameId}`)
+      console.log(`Player ${player.username} left lobby (game ${game.gameId}), kept for reconnect`)
 
       return
     }
