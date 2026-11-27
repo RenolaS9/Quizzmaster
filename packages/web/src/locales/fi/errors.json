@@ -1,0 +1,83 @@
+{
+  "api": {
+    "notFound": "Pyydettyä kohdetta ei ole olemassa",
+    "serverError": "Palvelimella tapahtui virhe, yritä uudelleen"
+  },
+  "auth": {
+    "invalidInviteCode": "Virheellinen PIN-koodi",
+    "joinTicketInvalid": "Liittymispyyntösi vanheni, syötä PIN uudelleen",
+    "sessionFailed": "Istuntoa ei voitu aloittaa, lataa sivu uudelleen",
+    "tokenInvalid": "Virheellinen istuntotunniste",
+    "tokenMissing": "Istuntotunniste puuttuu",
+    "unauthorized": "Sinulla ei ole oikeutta tähän",
+    "usernameTaken": "Nimimerkki on jo käytössä",
+    "usernameTooLong": "Nimimerkki voi olla enintään 24 merkkiä",
+    "usernameTooShort": "Nimimerkki ei voi olla tyhjä"
+  },
+  "game": {
+    "alreadyStarted": "Peli on jo alkanut",
+    "expired": "Peli on vanhentunut",
+    "invalidAutoAdvanceDelay": "Viiveen on oltava 3–600 sekuntia",
+    "kickedByManager": "Pelinjohtaja poisti sinut pelistä",
+    "locked": "Peli on lukittu",
+    "managerAlreadyConnected": "Pelinjohtaja on jo yhdistetty",
+    "managerCannotJoin": "Et voi liittyä omaan peliisi",
+    "managerDisconnected": "Pelinjohtajan yhteys katkesi",
+    "noPlayersConnected": "Yhtään pelaajaa ei ole yhdistetty",
+    "notFound": "Peliä ei löytynyt",
+    "playerAlreadyConnected": "Pelaaja on jo yhdistetty"
+  },
+  "invalidRequest": "Virheellinen pyyntö",
+  "manager": {
+    "failedToReadConfig": "Pelin asetuksia ei voitu lukea",
+    "invalidPassword": "Väärä salasana",
+    "passwordNotConfigured": "Pelinjohtajan salasanaa ei ole asetettu"
+  },
+  "notFound": {
+    "back": "Takaisin etusivulle",
+    "description": "Etsimääsi sivua ei ole olemassa.",
+    "title": "Sivua ei löytynyt"
+  },
+  "quizz": {
+    "answerEmpty": "Vastaus ei voi olla tyhjä",
+    "cooldownTooShort": "Kysymyksen näyttöajan on oltava vähintään 3 sekuntia",
+    "failedToDelete": "Visan poistaminen epäonnistui",
+    "failedToSave": "Visa on keskeneräinen – varmista, että jokaisella kysymyksellä on otsikko ja vähintään yksi oikea vastaus",
+    "failedToUpdate": "Visan päivittäminen epäonnistui",
+    "invalidMediaUrl": "Median osoitteen on oltava kelvollinen URL",
+    "maxPointsNegative": "Pisteet eivät voi olla negatiivisia",
+    "noQuestions": "Visassa on oltava vähintään yksi kysymys",
+    "noSolution": "Valitse vähintään yksi oikea vastaus",
+    "notFound": "Visaa ei löytynyt",
+    "penaltyNegative": "Vähennys ei voi olla negatiivinen",
+    "questionEmpty": "Kysymys ei voi olla tyhjä",
+    "subjectEmpty": "Aihe ei voi olla tyhjä",
+    "tooFewAnswers": "Kysymyksellä on oltava vähintään 2 vastausta",
+    "tooLarge": "Visa on liian suuri",
+    "tooManyAnswers": "Kysymyksellä voi olla enintään 4 vastausta",
+    "estimationInvalidRange": "Maksimin on oltava suurempi kuin minimin",
+    "estimationSolutionOutOfRange": "Oikean vastauksen on oltava minimin ja maksimin välillä",
+    "estimationStepInvalid": "Askeleen on oltava suurempi kuin 0",
+    "estimationMarginNegative": "Marginaali ei voi olla negatiivinen",
+    "estimationInvalidOptions": "Arviointikysymyksen asetukset puuttuvat tai ovat virheelliset",
+    "invalidField": "Virheellinen arvo kentässä \"{{field}}\"",
+    "invalidOptions": "Kysymyksen asetukset ovat virheelliset. Vaihda vastaustapaa palauttaaksesi ne",
+    "invalidQuestion": "Kysymyksessä on virheellinen arvo"
+  },
+  "result": {
+    "notFound": "Tulosta ei löytynyt"
+  },
+  "route": {
+    "back": "Takaisin etusivulle",
+    "description": "Tapahtui odottamaton virhe. Yritä uudelleen.",
+    "title": "Jokin meni pieleen"
+  },
+  "media": {
+    "invalidName": "Virheellinen median nimi",
+    "invalidType": "Tiedostotyyppiä ei tueta – lähetä kuva-, ääni- tai videotiedosto",
+    "missingFile": "Tiedostoa ei lähetetty",
+    "notFound": "Mediaa ei löytynyt",
+    "tooLarge": "Tiedosto on liian suuri",
+    "uploadFailed": "Tiedoston lähettäminen epäonnistui"
+  }
+}

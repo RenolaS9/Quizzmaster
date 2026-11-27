@@ -1,0 +1,52 @@
+{
+  "configurationsTitle": "Pelinjohtaja",
+  "logout": "Kirjaudu ulos",
+  "passwordPlaceholder": "Salasana",
+  "quizz": {
+    "create": "Luo visa",
+    "delete": "Poista visa",
+    "deleteConfirm": "Haluatko varmasti poistaa visan \"{{name}}\"? Tätä ei voi perua.",
+    "deleted": "Visa poistettu",
+    "export": "Vie visa JSON-tiedostona",
+    "import": "Tuo visa JSON-tiedostosta",
+    "none": "Visoja ei ole vielä luotu",
+    "notFound": "Visaa ei löytynyt",
+    "pleaseCreate": "Luo ensin visa",
+    "pleaseSelect": "Valitse visa",
+    "startGame": "Aloita peli",
+    "edit": "Muokkaa visaa"
+  },
+  "result": {
+    "delete": "Poista tulos",
+    "deleteConfirm": "Poistetaanko tulos \"{{name}}\"? Tätä ei voi perua.",
+    "deleted": "Tulos poistettu",
+    "noAnswer": "Ei vastausta",
+    "none": "Ei vielä tuloksia – pelaa peli loppuun, niin tulokset näkyvät täällä",
+    "paginationOf": " / ",
+    "stats": {
+      "correctAnswers": "Oikeat vastaukset",
+      "playersAnswered": "Vastanneet pelaajat"
+    },
+    "table": {
+      "answered": "Vastasi",
+      "correct": " Oikein",
+      "correctIncorrect": "Oikein / Väärin",
+      "incorrect": " Väärin",
+      "player": "Pelaaja",
+      "points": "Pisteet"
+    },
+    "playerCount": "{{count}} pelaaja(a)",
+    "timeLimitSuffix": " s aikaraja",
+    "estimation": {
+      "answered": "Vastasi",
+      "withinMargin": "{{value}} ± {{margin}}",
+      "outsideMargin": "Marginaalin ulkopuolella",
+      "average": "Keskimääräinen vastaus: {{value}}"
+    }
+  },
+  "tabs": {
+    "play": "Pelaa",
+    "quizz": "Visat",
+    "results": "Tulokset"
+  }
+}

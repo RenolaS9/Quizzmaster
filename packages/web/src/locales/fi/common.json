@@ -1,0 +1,29 @@
+{
+  "cancel": "Peruuta",
+  "confirm": "Vahvista",
+  "connecting": "Yhdistetään...",
+  "delete": "Poista",
+  "exit": "Poistu",
+  "exitFullscreen": "Poistu koko näytöstä",
+  "fullscreen": "Koko näyttö",
+  "language": {
+    "de": "Deutsch - saksa",
+    "en": "English - englanti",
+    "es": "Español - espanja",
+    "fr": "Français - ranska",
+    "it": "Italiano - italia",
+    "ja": "日本語 - japani",
+    "tr": "Türkçe - turkki",
+    "pl": "Polski - puola",
+    "vi": "Tiếng Việt - vietnam"
+  },
+  "loading": "Ladataan...",
+  "next": "Seuraava",
+  "save": "Tallenna",
+  "seconds": "s",
+  "skip": "Ohita",
+  "submit": "Lähetä",
+  "close": "Sulje",
+  "previous": "Edellinen",
+  "changeLanguage": "Vaihda kieli"
+}

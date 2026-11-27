@@ -1,0 +1,68 @@
+{
+  "answerNoted": "Kiitos, vastaus kirjattu",
+  "confirm": "Vahvista",
+  "correct": "Oikein!",
+  "gamePinLabel": "Pelin PIN:",
+  "generatedUsernameNotice": "Saat satunnaisen nimimerkin, kun liityt.",
+  "hud": {
+    "answers": "Vastauksia",
+    "time": "Aika"
+  },
+  "media": {
+    "showImage": "Näytä kuva",
+    "showVideo": "Näytä video"
+  },
+  "question": {
+    "show": "Näytä kysymys"
+  },
+  "joinInstruction": "Liity peliin osoitteessa",
+  "leaderboard": "Tulostaulu",
+  "lock": {
+    "lock": "Lukitse aula",
+    "unlock": "Avaa aula"
+  },
+  "pinLabel": "PIN-koodi",
+  "playerConnectionLost": "Yhteys katkesi",
+  "playerReconnecting": "Odotetaan uudelleenyhdistämistä",
+  "playersJoined": "Liittyneet pelaajat",
+  "questionPrefix": "Kysymys #",
+  "rank_ordinal_other": "{{count}}. sija",
+  "reconnect": "Palaa peliin",
+  "reconnectTitle": "Olit mukana pelissä",
+  "resultBehind": ", edellä ",
+  "resultTop": "Sijoituksesi: ",
+  "settings": {
+    "autoAdvance": {
+      "hint": "Siirtyy itsestään eteenpäin vastauksen ja tulostaulun jälkeen.",
+      "label": "Automaattinen eteneminen",
+      "leaderboardDelay": "Tulostaulu",
+      "responsesDelay": "Tulos"
+    },
+    "generatedUsernames": {
+      "label": "Luo nimimerkit",
+      "hint": "Pelaajat valitsevat valmiista nimistä oman nimen kirjoittamisen sijaan."
+    },
+    "answersOnly": {
+      "label": "Vain vastaukset",
+      "hint": "Pelaajat näkevät vain vastauspainikkeet ja painikkeen, jolla kysymyksen voi lukea uudelleen."
+    },
+    "title": "Pelin asetukset"
+  },
+  "startGame": "Aloita",
+  "summary": {
+    "title": "Kysely valmis",
+    "participants": "Osallistujat",
+    "questions": "Kysymykset"
+  },
+  "usernamePlaceholder": "Nimimerkki",
+  "waitingForAnswers": "Odotetaan pelaajien vastauksia",
+  "waitingForPlayers": "Odotetaan pelaajia",
+  "wrong": "Väärin",
+  "estimation": {
+    "yourAnswer": "Vastauksesi",
+    "rangeHint": "Väliltä {{min}}–{{max}}"
+  },
+  "showQrCode": "Näytä QR-koodi",
+  "streak": "Oikeiden vastausten putki",
+  "pinDigit": "PIN-numero {{position}}"
+}

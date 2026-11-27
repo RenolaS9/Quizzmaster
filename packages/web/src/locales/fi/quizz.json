@@ -1,0 +1,105 @@
+{
+  "addAnswerPlaceholder": "Lisää vastaus...",
+  "addQuestion": "Lisää kysymys",
+  "answersCountSuffix": " vastausta",
+  "deleteQuestion": "Poista kysymys",
+  "gameMode": {
+    "quiz": "Visa",
+    "survey": "Kysely"
+  },
+  "noQuestionYet": "Ei vielä kysymyksiä",
+  "question": {
+    "addMediaHint": "Lisää kysymykseen kuva, video tai ääni",
+    "config": {
+      "answerTime": "Vastausaika",
+      "answerTimeHint": "Aika, joka pelaajilla on vastata",
+      "noTimeLimit": "Ei aikarajaa",
+      "noTimeLimitHint": "Pisteet jaetaan vastausjärjestyksen mukaan. Vastaamiselle ei ole aikarajaa.",
+      "questionDisplay": "Kysymyksen näyttö",
+      "questionDisplayHint": "Aika ennen vastausten ilmestymistä",
+      "timings": "Ajoitukset",
+      "answerMode": "Vastaustapa",
+      "category": "Kategoria",
+      "categoryPlaceholder": "esim. Maantieto",
+      "categoryHint": "Peräkkäiset saman kategorian kysymykset muodostavat kierroksen. Tulostaulu näytetään vasta, kun kategoria vaihtuu.",
+      "scoring": "Pisteytys",
+      "maxPoints": "Maksimipisteet",
+      "maxPointsHint": "Oikeasta vastauksesta saatavat enimmäispisteet",
+      "penalty": "Vähennys",
+      "penaltyHint": "Väärästä vastauksesta vähennettävät pisteet (summa ei mene alle 0)",
+      "scoringMode": "Pisteytystapa",
+      "scoringMode.strict": "Tiukka",
+      "scoringMode.balanced": "Tasapainoinen",
+      "scoringMode.lenient": "Lempeä",
+      "scoringModeHint.strict": "Täydet pisteet vain, jos kaikki oikeat vastaukset on valittu eikä yhtään väärää",
+      "scoringModeHint.balanced": "Osapisteet: oikeat valinnat miinus väärät",
+      "scoringModeHint.lenient": "Pisteet jokaisesta oikeasta vastauksesta, ei vähennystä vääristä",
+      "estimation": {
+        "title": "Arviointi",
+        "inputMode": "Syöttötapa",
+        "inputModes": {
+          "slider": "Liukusäädin",
+          "input": "Vapaa syöttö"
+        },
+        "inputModeHint": {
+          "slider": "Pelaajat valitsevat arvon liukusäätimellä rajojen väliltä",
+          "input": "Pelaajat kirjoittavat luvun rajojen väliltä"
+        },
+        "min": "Minimi",
+        "max": "Maksimi",
+        "step": "Askel",
+        "stepHint": "Liukusäätimen ja odotetun vastauksen tarkkuus",
+        "margin": "Marginaali",
+        "marginHint": "Tämän etäisyyden sisällä olevat vastaukset saavat 100 % (tarkka) – 50 % pisteistä. Sen ulkopuolelta ei saa pisteitä."
+      }
+    },
+    "deleteQuestion": "Poista kysymys",
+    "deleteQuestionConfirm": "Haluatko varmasti poistaa tämän kysymyksen?",
+    "media": {
+      "audio": "Ääni",
+      "image": "Kuva",
+      "video": "Video"
+    },
+    "mediaUrlPlaceholder": "Syötä URL...",
+    "placeholder": "Kirjoita kysymyksesi...",
+    "note": "Selitys",
+    "notePlaceholder": "Lisää selitys, joka näytetään, kun oikea vastaus paljastetaan",
+    "estimation": {
+      "correctAnswer": "Oikea vastaus"
+    }
+  },
+  "questionHasErrors": "Tässä kysymyksessä on virheitä",
+  "questionType": {
+    "single": "Yksi oikea",
+    "multi": "Monta oikeaa",
+    "estimation": "Arviointi"
+  },
+  "quizzSaved": "Visa tallennettu",
+  "quizzUpdated": "Visa päivitetty",
+  "titleQuizzPlaceholder": "Visan nimi...",
+  "media": {
+    "delete": "Poista media",
+    "deleteConfirm": "Poistetaanko \"{{name}}\"? Se poistetaan tästä visasta, eivätkä muut sitä käyttävät visat voi enää näyttää sitä.",
+    "library": "Mediakirjasto",
+    "libraryEmpty": "Kirjastosi on tyhjä",
+    "upload": "Lähetä",
+    "uploadHint": "Kuvat, ääni tai video, enintään {{size}} Mt",
+    "search": "Hae mediaa...",
+    "filter": {
+      "all": "Kaikki"
+    },
+    "use": "Käytä",
+    "dropHint": "Pudota kuva-, ääni- ja videotiedostot tähän tai käytä Lähetä-painiketta",
+    "dropHere": "Pudota lähettääksesi",
+    "noResults": "Haullasi ei löytynyt mediaa",
+    "fromUrl": "Lisää URL-osoitteesta",
+    "view": {
+      "grid": "Ruudukkonäkymä",
+      "list": "Luettelonäkymä"
+    },
+    "filterByType": "Suodata tyypin mukaan"
+  },
+  "addAnswer": "Lisää vastaus",
+  "removeAnswer": "Poista vastaus",
+  "markCorrect": "Merkitse {{label}} oikeaksi"
+}
