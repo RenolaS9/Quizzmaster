@@ -6,20 +6,20 @@ Rahoot) that keeps the extras of the old Quizzmaster fork, rebuilt on Razzia
 
 ## Extras
 
-| Extra | Where |
-| --- | --- |
-| `/display?pin=XXXXXX`: a big-screen spectator mode (lobby with QR and live roster, then the manager's view of every screen, with no controls) | `pages/display.tsx`, `Game.addDisplay` |
-| Streak bonus: `(streak - 1) * STREAK_BONUS_POINTS` from two right answers in a row, and fire messages on the player's phone | `scoring/round.ts`, `ResultExtras` |
-| The right answer on the player's result screen | `round-manager.ts`, `ResultExtras` |
-| Full final standings under the podium | `FinalStandings` |
-| Players see the live lobby roster | `LobbyRoster`, `lobby:roster` |
-| Active games tab, and control of any game from another device with a manager session | `GET /api/games`, `ConfigActiveGames`, `takeOverManagerGame` |
-| The manager password remembered in `localStorage`, with automatic login | `features/quizzmaster/utils.ts` |
-| A "pelinjohtaja →" link on the home page, and a display link in the lobby | `ManagerLink`, `DisplayLink` |
-| An ALL-CAPS `CATEGORY:` prefix shown as a badge; an upstream `category` wins | `splitCategory`, `QuestionText` |
-| Confetti in the branded colours | `confettiColors` |
-| Finnish UI, and a `language` default in `branding/theme.json` | `locales/fi`, `defaultLanguageFromBranding` |
-| Results migrated from the old fork open as standings only | `ResultStandings` |
+| Extra                                                                                                                                         | Where                                                        |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `/display?pin=XXXXXX`: a big-screen spectator mode (lobby with QR and live roster, then the manager's view of every screen, with no controls) | `pages/display.tsx`, `Game.addDisplay`                       |
+| Streak bonus: `(streak - 1) * STREAK_BONUS_POINTS` from two right answers in a row, and fire messages on the player's phone                   | `scoring/round.ts`, `ResultExtras`                           |
+| The right answer on the player's result screen                                                                                                | `round-manager.ts`, `ResultExtras`                           |
+| Full final standings under the podium                                                                                                         | `FinalStandings`                                             |
+| Players see the live lobby roster                                                                                                             | `LobbyRoster`, `lobby:roster`                                |
+| Active games tab, and control of any game from another device with a manager session                                                          | `GET /api/games`, `ConfigActiveGames`, `takeOverManagerGame` |
+| The manager password remembered in `localStorage`, with automatic login                                                                       | `features/quizzmaster/utils.ts`                              |
+| A "pelinjohtaja →" link on the home page, and a display link in the lobby                                                                     | `ManagerLink`, `DisplayLink`                                 |
+| An ALL-CAPS `CATEGORY:` prefix shown as a badge; an upstream `category` wins                                                                  | `splitCategory`, `QuestionText`                              |
+| Confetti in the branded colours                                                                                                               | `confettiColors`                                             |
+| Finnish UI, and a `language` default in `branding/theme.json`                                                                                 | `locales/fi`, `defaultLanguageFromBranding`                  |
+| Results migrated from the old fork open as standings only                                                                                     | `ResultStandings`                                            |
 
 The code lives in `quizzmaster` files: `common/src/quizzmaster.ts`,
 `socket/src/{handlers,services/game}/quizzmaster.ts`,
@@ -30,9 +30,9 @@ files only carry one-line hooks, so upstream merges stay small.
 
 Upstream's environment variables, plus:
 
-| Variable | Default | What it does |
-| --- | --- | --- |
-| `STREAK_BONUS_POINTS` | `50` | Points per answer in a streak beyond the first. `0` turns the bonus off. The e2e servers run with `0`, because upstream's specs check exact points. |
+| Variable              | Default | What it does                                                                                                                                        |
+| --------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `STREAK_BONUS_POINTS` | `50`    | Points per answer in a streak beyond the first. `0` turns the bonus off. The e2e servers run with `0`, because upstream's specs check exact points. |
 
 `config/branding/theme.json` also accepts `"language": "fi"`. It is applied
 until the viewer picks a language with the switcher.
