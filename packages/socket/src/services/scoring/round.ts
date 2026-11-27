@@ -1,5 +1,6 @@
 import type { Answer, Player, Question } from "@razzia/common/types/game"
 import { streakBonus } from "@razzia/common/quizzmaster"
+import { streakBonusPoints } from "@razzia/socket/env"
 import { QUESTION_SCORING } from "@razzia/socket/services/scoring"
 
 export type ScoredPlayer = Player & {
@@ -40,7 +41,7 @@ export const scoreQuestion = (
     // Quizzmaster: streak bonus on top of the answer's points
     const points =
       Math.round((playerAnswer?.points ?? 0) * scoreMultiplier) +
-      (isCorrect ? streakBonus(streak) : 0)
+      (isCorrect ? streakBonus(streak, streakBonusPoints) : 0)
     const penalty = !isCorrect && playerAnswer ? (question.penalty ?? 0) : 0
 
     player.points = Math.max(0, player.points + points - penalty)

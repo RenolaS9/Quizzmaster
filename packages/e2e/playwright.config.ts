@@ -42,6 +42,8 @@ export default defineConfig({
         MANAGER_PASSWORD,
         JWT_SECRET: "e2e-secret-that-is-at-least-32-characters",
         GAME_SPEED: "10",
+        // Quizzmaster: upstream specs assert exact points; unit tests cover the bonus
+        STREAK_BONUS_POINTS: "0",
       },
     },
     {

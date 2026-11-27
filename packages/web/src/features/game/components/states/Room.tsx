@@ -141,7 +141,7 @@ const Room = ({ data: { text, inviteCode } }: Props) => {
         )}
       </div>
 
-      <DisplayLink inviteCode={inviteCode} />
+      <DisplayLink inviteCode={inviteCode} locked={locked} />
 
       <h2 className="mb-6 text-4xl font-bold text-white drop-shadow-lg">
         {t(text)}

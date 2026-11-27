@@ -65,7 +65,14 @@ afterEach(() => {
 
 describe("streak bonus", () => {
   it("follows the old fork's rule: (streak - 1) * 50 from two in a row", () => {
-    expect([0, 1, 2, 3, 5].map(streakBonus)).toEqual([0, 0, 50, 100, 200])
+    expect([0, 1, 2, 3, 5].map((s) => streakBonus(s))).toEqual([
+      0, 0, 50, 100, 200,
+    ])
+  })
+
+  it("is switched off with a step of 0 (STREAK_BONUS_POINTS=0)", () => {
+    expect(streakBonus(5, 0)).toBe(0)
+    expect(streakBonus(3, 10)).toBe(20)
   })
 
   it("adds the bonus to a correct answer that extends a streak", () => {

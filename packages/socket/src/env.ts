@@ -25,6 +25,15 @@ const envSchema = z.object({
       .positive("GAME_SPEED must be a positive number")
       .default(1),
   ),
+  // Quizzmaster: points per answer in a streak beyond the first, 0 = off
+  STREAK_BONUS_POINTS: z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z.coerce
+      .number()
+      .int()
+      .min(0, "STREAK_BONUS_POINTS cannot be negative")
+      .default(50),
+  ),
 })
 
 const parsed = envSchema.safeParse(process.env)
@@ -40,6 +49,8 @@ if (!parsed.success) {
 export const managerPassword = parsed.data.MANAGER_PASSWORD
 
 export const gameSpeed = parsed.data.GAME_SPEED
+
+export const streakBonusPoints = parsed.data.STREAK_BONUS_POINTS
 
 export const jwtSecret =
   parsed.data.JWT_SECRET ?? randomBytes(32).toString("hex")

@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import { streakMessageKey } from "@razzia/web/features/quizzmaster/utils"
 
 interface Props {
   correct: boolean
@@ -9,12 +10,13 @@ interface Props {
 /** Streak badge and the right answer, under the player's result. */
 const ResultExtras = ({ correct, streak = 0, correctAnswers }: Props) => {
   const { t } = useTranslation()
+  const streakKey = streakMessageKey(correct, streak)
 
   return (
     <>
-      {correct && streak >= 2 && (
+      {streakKey && (
         <span className="mt-3 rounded-full bg-orange-500/90 px-5 py-1 text-lg font-bold text-white drop-shadow-md">
-          {t("quizzmaster:streak.badge", { n: streak })}
+          {t(streakKey, { n: streak })}
         </span>
       )}
 

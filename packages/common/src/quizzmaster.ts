@@ -25,15 +25,19 @@ export const displayRoom = (gameId: string) => `${gameId}:display`
 export const STREAK_BONUS = {
   /** The bonus starts from this many correct answers in a row. */
   MIN_STREAK: 2,
-  /** Points added per answer in the streak beyond the first. */
+  /** Default points per answer in the streak beyond the first. */
   POINTS_PER_STEP: 50,
 } as const
 
-/** Same rule as the old Quizzmaster fork: (streak - 1) * 50 from streak 2. */
-export const streakBonus = (streak: number): number =>
-  streak >= STREAK_BONUS.MIN_STREAK
-    ? (streak - 1) * STREAK_BONUS.POINTS_PER_STEP
-    : 0
+/**
+ * Same rule as the old Quizzmaster fork: (streak - 1) * 50 from streak 2.
+ * The server sets the step with STREAK_BONUS_POINTS (0 turns it off).
+ */
+export const streakBonus = (
+  streak: number,
+  pointsPerStep: number = STREAK_BONUS.POINTS_PER_STEP,
+): number =>
+  streak >= STREAK_BONUS.MIN_STREAK ? (streak - 1) * pointsPerStep : 0
 
 // ── Category badge ─────────────────────────────────────────────────────────
 

@@ -3,6 +3,7 @@ import { extname, join } from "path"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import {
   categoryColor,
+  confettiColors,
   defaultLanguageFromBranding,
   markLanguageChosen,
   rememberedPassword,
@@ -81,10 +82,10 @@ describe("quizzmaster translations", () => {
   it("translates the old fork's Finnish strings", () => {
     const fi = JSON.parse(
       fs.readFileSync(join(LOCALES, "fi", "quizzmaster.json"), "utf-8"),
-    ) as { managerLink: string; streak: { badge: string } }
+    ) as { managerLink: string; streak: { inARow: string } }
 
     expect(fi.managerLink).toBe("pelinjohtaja →")
-    expect(fi.streak.badge).toBe("🔥 {{n}}x putki!")
+    expect(fi.streak.inARow).toBe("🔥 {{n}}x peräkkäin!")
   })
 })
 
@@ -152,5 +153,22 @@ describe("default language from branding", () => {
     defaultLanguageFromBranding(null, change)
 
     expect(change).not.toHaveBeenCalled()
+  })
+})
+
+describe("confetti colours", () => {
+  it("uses the branded palette, plus white", () => {
+    const palette: Record<string, string> = {
+      "--color-primary": "#4f46e5",
+      "--color-answer-1": "#b45309",
+      "--color-correct": "var(--color-green-500)",
+    }
+
+    vi.stubGlobal("document", { documentElement: {} })
+    vi.stubGlobal("getComputedStyle", () => ({
+      getPropertyValue: (name: string) => palette[name] ?? "",
+    }))
+
+    expect(confettiColors()).toEqual(["#4f46e5", "#b45309", "#ffffff"])
   })
 })

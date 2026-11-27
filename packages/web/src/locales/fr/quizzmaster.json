@@ -4,10 +4,9 @@
   },
   "managerLink": "manager →",
   "streak": {
-    "inARow": "{{n}} in a row! 🔥",
-    "amazing": "Amazing! 🔥🔥",
-    "onFire": "On fire! 🔥🔥🔥",
-    "badge": "🔥 {{n}} streak!"
+    "inARow": "🔥 {{n}} in a row!",
+    "amazing": "🔥🔥 Amazing! {{n}} in a row",
+    "onFire": "🔥🔥🔥 On fire! {{n}} in a row"
   },
   "result": {
     "correctAnswer": "Correct answer"

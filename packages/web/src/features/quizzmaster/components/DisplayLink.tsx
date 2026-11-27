@@ -1,11 +1,16 @@
 import { MonitorPlay } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
+interface Props {
+  inviteCode?: string | null
+  locked?: boolean
+}
+
 /** Opens the big-screen display of this game (for a TV or projector). */
-const DisplayLink = ({ inviteCode }: { inviteCode?: string | null }) => {
+const DisplayLink = ({ inviteCode, locked }: Props) => {
   const { t } = useTranslation()
 
-  if (!inviteCode) {
+  if (!inviteCode || locked) {
     return null
   }
 
@@ -20,10 +25,6 @@ const DisplayLink = ({ inviteCode }: { inviteCode?: string | null }) => {
     >
       <MonitorPlay className="size-5" />
       {t("quizzmaster:display.open")}
-      <span className="font-mono text-sm text-white/70">
-        {window.location.host}
-        {href}
-      </span>
     </a>
   )
 }

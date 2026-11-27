@@ -10,7 +10,7 @@ interface Props {
 
 const Wait = ({ data: { text } }: Props) => {
   const { t } = useTranslation()
-  const { gameId } = usePlayerStore()
+  const { gameId, player } = usePlayerStore()
 
   return (
     <section className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center">
@@ -18,7 +18,9 @@ const Wait = ({ data: { text } }: Props) => {
       <h2 className="mt-5 text-center text-3xl font-bold text-white drop-shadow-lg md:text-4xl lg:text-5xl">
         {t(text)}
       </h2>
-      {text === "game:waitingForPlayers" && <LobbyRoster gameId={gameId} />}
+      {text === "game:waitingForPlayers" && (
+        <LobbyRoster gameId={gameId} self={player?.username} />
+      )}
     </section>
   )
 }

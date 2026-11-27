@@ -4,10 +4,9 @@
   },
   "managerLink": "pelinjohtaja →",
   "streak": {
-    "inARow": "{{n}}x peräkkäin! 🔥",
-    "amazing": "Häkellyttävää! 🔥🔥",
-    "onFire": "Tulessa! 🔥🔥🔥",
-    "badge": "🔥 {{n}}x putki!"
+    "inARow": "🔥 {{n}}x peräkkäin!",
+    "amazing": "🔥🔥 Häkellyttävää! {{n}}x putki",
+    "onFire": "🔥🔥🔥 Tulessa! {{n}}x putki"
   },
   "result": {
     "correctAnswer": "Oikea vastaus"

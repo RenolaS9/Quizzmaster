@@ -1,0 +1,15 @@
+{
+  "id": "e2e-quizzmaster-short",
+  "gameMode": "quiz",
+  "subject": "E2E Standings",
+  "questions": [
+    {
+      "type": "single",
+      "question": "Which colour is the sky?",
+      "answers": ["Blue", "Green"],
+      "solutions": [0],
+      "cooldown": 3,
+      "time": 30
+    }
+  ]
+}
