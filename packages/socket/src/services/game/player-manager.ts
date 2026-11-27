@@ -1,7 +1,9 @@
 import type { Player, QuizzMode } from "@razzia/common/types/game"
 import type { Server, Socket } from "@razzia/common/types/game/socket"
 import { EVENTS } from "@razzia/common/constants"
+import { type LobbyPlayer, QM_EVENTS } from "@razzia/common/quizzmaster"
 import { usernameValidator } from "@razzia/common/validators/auth"
+import { toRoster } from "@razzia/socket/services/game/quizzmaster"
 import { getClientId } from "@razzia/socket/utils/socket"
 import { throttle } from "@razzia/socket/utils/throttle"
 
@@ -28,6 +30,11 @@ export class PlayerManager {
   private players: Player[] = []
   readonly broadcastCount = throttle(() => {
     this.io.to(this.gameId).emit(EVENTS.GAME.TOTAL_PLAYERS, this.joinedCount())
+
+    // Quizzmaster: players and displays see the live lobby roster
+    if (!this.isStarted()) {
+      this.io.to(this.gameId).emit(QM_EVENTS.LOBBY_ROSTER, this.roster())
+    }
   })
 
   constructor({
@@ -151,6 +158,10 @@ export class PlayerManager {
 
   getAll(): Player[] {
     return this.players
+  }
+
+  roster(): LobbyPlayer[] {
+    return toRoster(this.players)
   }
 
   count(): number {

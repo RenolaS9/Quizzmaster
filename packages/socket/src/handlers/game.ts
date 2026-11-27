@@ -1,5 +1,6 @@
 import type { SocketContext } from "@razzia/socket/handlers/types"
 import { EVENTS } from "@razzia/common/constants"
+import { takeOverManagerGame } from "@razzia/socket/handlers/quizzmaster"
 import { verifyJoinTicket } from "@razzia/socket/services/auth"
 import Game from "@razzia/socket/services/game"
 import Registry from "@razzia/socket/services/registry"
@@ -70,7 +71,9 @@ export const gameSocketHandlers = ({ io, socket }: SocketContext) => {
       return
     }
 
-    const game = registry.getManagerGame(gameId, clientId)
+    const game =
+      registry.getManagerGame(gameId, clientId) ??
+      takeOverManagerGame(gameId, clientId)
 
     if (game) {
       game.reconnect(socket)

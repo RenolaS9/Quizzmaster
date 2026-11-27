@@ -15,6 +15,7 @@ import {
 import { usePlayerStore } from "@razzia/web/features/game/stores/player"
 import { SFX } from "@razzia/web/features/game/utils/constants"
 import { QUESTION_REGISTRY } from "@razzia/web/features/questions"
+import QuestionText from "@razzia/web/features/quizzmaster/components/QuestionText"
 import useScreenSize from "@razzia/web/hooks/useScreenSize"
 
 // Tailwind sm breakpoint
@@ -104,7 +105,7 @@ const Answers = ({
       ) : (
         <div className="mx-auto inline-flex h-full min-h-0 w-full max-w-7xl flex-1 flex-col items-center justify-center gap-5">
           <h2 className="text-center text-2xl font-bold text-white drop-shadow-lg md:text-4xl lg:text-5xl">
-            {question}
+            <QuestionText question={question} />
           </h2>
 
           {showMediaInPopup ? (

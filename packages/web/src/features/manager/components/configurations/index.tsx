@@ -11,6 +11,8 @@ import ConfigResults from "@razzia/web/features/manager/components/configuration
 import ConfigSelectQuizz from "@razzia/web/features/manager/components/configurations/ConfigSelectQuizz"
 import ConfigTabButton from "@razzia/web/features/manager/components/configurations/ConfigTabButton"
 import { managerLogout } from "@razzia/web/features/manager/queries"
+import ConfigActiveGames from "@razzia/web/features/quizzmaster/components/ConfigActiveGames"
+import { rememberedPassword } from "@razzia/web/features/quizzmaster/utils"
 import { setToken } from "@razzia/web/lib/session"
 
 const tabs = [
@@ -25,6 +27,10 @@ const tabs = [
   {
     nameKey: "manager:tabs.results",
     component: ConfigResults,
+  },
+  {
+    nameKey: "quizzmaster:activeGames.tab",
+    component: ConfigActiveGames,
   },
 ]
 
@@ -42,6 +48,7 @@ const Configurations = () => {
 
   const { mutate: logout } = useMutation({
     mutationFn: managerLogout,
+    onMutate: () => rememberedPassword.clear(),
     onSuccess: (session) => setToken(session.token),
     onSettled: () => {
       queryClient.clear()

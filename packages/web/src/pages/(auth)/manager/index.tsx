@@ -1,10 +1,12 @@
 import { useMutation } from "@tanstack/react-query"
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router"
+import { useEffect } from "react"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
 import { SESSION_ROLES } from "@razzia/common/constants"
 import ManagerPassword from "@razzia/web/features/manager/components/ManagerPassword"
 import { managerLogin } from "@razzia/web/features/manager/queries"
+import { rememberedPassword } from "@razzia/web/features/quizzmaster/utils"
 import { ApiError } from "@razzia/web/lib/api"
 import { getRole, setToken } from "@razzia/web/lib/session"
 
@@ -14,16 +16,27 @@ const ManagerAuthPage = () => {
 
   const { mutate, isPending } = useMutation({
     mutationFn: managerLogin,
-    onSuccess: (session) => {
+    onSuccess: (session, password) => {
+      rememberedPassword.set(password)
       setToken(session.token)
       navigate({ to: "/manager/config" })
     },
     onError: (error) => {
+      rememberedPassword.clear()
       toast.error(
         t(error instanceof ApiError ? error.key : "errors:route.description"),
       )
     },
   })
+
+  // Quizzmaster: log straight back in with the remembered password
+  useEffect(() => {
+    const saved = rememberedPassword.get()
+
+    if (saved) {
+      mutate(saved)
+    }
+  }, [mutate])
 
   return <ManagerPassword onSubmit={mutate} disabled={isPending} />
 }

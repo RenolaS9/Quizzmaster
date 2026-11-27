@@ -27,6 +27,7 @@ import {
 } from "@razzia/common/types/game/status"
 import { CooldownTimer } from "@razzia/socket/services/game/cooldown-timer"
 import { PlayerManager } from "@razzia/socket/services/game/player-manager"
+import { correctAnswerLabels } from "@razzia/socket/services/game/quizzmaster"
 import {
   countAnswers,
   scoreQuestion,
@@ -315,6 +316,7 @@ export class RoundManager {
       question: this.question.question,
       media: imageMedia,
       cooldown: this.question.cooldown,
+      category: this.question.category,
     })
 
     await sleep(this.question.cooldown)
@@ -421,6 +423,8 @@ export class RoundManager {
         myPoints: player.points,
         rank: index + 1,
         aheadOfMe: aheadPlayer ? aheadPlayer.username : null,
+        streak: player.streak,
+        correctAnswers: correctAnswerLabels(this.question),
       })
     })
 
@@ -497,6 +501,10 @@ export class RoundManager {
     this.opts.send(this.opts.getManagerId(), STATUS.FINISHED, {
       subject: this.opts.quizz.subject,
       top,
+      leaderboard: this.leaderboard.map(({ username, points }) => ({
+        username,
+        points,
+      })),
     })
 
     this.leaderboard.forEach((player, index) => {

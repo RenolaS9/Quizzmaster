@@ -12,6 +12,7 @@ import {
   useSocket,
 } from "@razzia/web/features/game/contexts/socket-context"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
+import DisplayLink from "@razzia/web/features/quizzmaster/components/DisplayLink"
 import { useOnClickOutside } from "@razzia/web/hooks/useOnClickOutside"
 
 interface Props {
@@ -139,6 +140,8 @@ const Room = ({ data: { text, inviteCode } }: Props) => {
           </AlertDialog.Root>
         )}
       </div>
+
+      <DisplayLink inviteCode={inviteCode} />
 
       <h2 className="mb-6 text-4xl font-bold text-white drop-shadow-lg">
         {t(text)}

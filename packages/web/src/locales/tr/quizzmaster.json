@@ -1,0 +1,33 @@
+{
+  "language": {
+    "fi": "Suomi - Finnish"
+  },
+  "managerLink": "manager →",
+  "streak": {
+    "inARow": "{{n}} in a row! 🔥",
+    "amazing": "Amazing! 🔥🔥",
+    "onFire": "On fire! 🔥🔥🔥",
+    "badge": "🔥 {{n}} streak!"
+  },
+  "result": {
+    "correctAnswer": "Correct answer"
+  },
+  "lobby": {
+    "present": "Players here — {{n}}",
+    "roster": "Players in the lobby"
+  },
+  "podium": {
+    "standings": "Final standings"
+  },
+  "display": {
+    "open": "Display screen",
+    "pinLabel": "Display mode — game PIN"
+  },
+  "activeGames": {
+    "tab": "Live",
+    "empty": "No games running",
+    "started": "in progress",
+    "lobby": "in the lobby",
+    "control": "Control"
+  }
+}

@@ -3,12 +3,13 @@ import useSound from "use-sound"
 import type { CommonStatusDataMap } from "@razzia/common/types/game/status"
 import { MEDIA_TYPES } from "@razzia/common/constants"
 import { SFX } from "@razzia/web/features/game/utils/constants"
+import QuestionText from "@razzia/web/features/quizzmaster/components/QuestionText"
 
 interface Props {
   data: CommonStatusDataMap["SHOW_QUESTION"]
 }
 
-const Question = ({ data: { question, media, cooldown } }: Props) => {
+const Question = ({ data: { question, media, cooldown, category } }: Props) => {
   const [sfxShow] = useSound(SFX.SHOW_SOUND, { volume: 0.5 })
 
   useEffect(() => {
@@ -19,7 +20,7 @@ const Question = ({ data: { question, media, cooldown } }: Props) => {
     <section className="relative mx-auto flex h-full w-full max-w-7xl flex-1 flex-col items-center px-4">
       <div className="flex flex-1 flex-col items-center justify-center gap-5">
         <h2 className="anim-show text-center text-3xl font-bold text-white drop-shadow-lg md:text-4xl lg:text-5xl">
-          {question}
+          <QuestionText question={question} category={category} />
         </h2>
 
         {media?.type === MEDIA_TYPES.IMAGE && (

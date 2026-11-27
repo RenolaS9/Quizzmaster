@@ -6,13 +6,24 @@ import CricleCheck from "@razzia/web/features/game/components/icons/CricleCheck"
 import CricleXmark from "@razzia/web/features/game/components/icons/CricleXmark"
 import { usePlayerStore } from "@razzia/web/features/game/stores/player"
 import { SFX } from "@razzia/web/features/game/utils/constants"
+import ResultExtras from "@razzia/web/features/quizzmaster/components/ResultExtras"
+import { streakMessageKey } from "@razzia/web/features/quizzmaster/utils"
 
 interface Props {
   data: CommonStatusDataMap["SHOW_RESULT"]
 }
 
 const Result = ({
-  data: { correct, message, points, myPoints, rank, aheadOfMe },
+  data: {
+    correct,
+    message,
+    points,
+    myPoints,
+    rank,
+    aheadOfMe,
+    streak,
+    correctAnswers,
+  },
 }: Props) => {
   const { updatePlayer } = usePlayerStore()
   const { t } = useTranslation()
@@ -36,7 +47,7 @@ const Result = ({
         <CricleXmark className="aspect-square max-h-60 w-full" />
       )}
       <h2 className="mt-1 text-4xl font-bold text-white drop-shadow-lg">
-        {t(message)}
+        {t(streakMessageKey(correct, streak) ?? message, { n: streak })}
       </h2>
       <p className="mt-1 text-xl font-bold text-white drop-shadow-lg">
         {t("game:resultTop")}
@@ -48,6 +59,11 @@ const Result = ({
           +{points}
         </span>
       )}
+      <ResultExtras
+        correct={correct}
+        streak={streak}
+        correctAnswers={correctAnswers}
+      />
     </section>
   )
 }

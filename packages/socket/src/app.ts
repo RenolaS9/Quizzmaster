@@ -11,6 +11,7 @@ import { EVENTS } from "@razzia/common/constants"
 import { clientEventValidators } from "@razzia/common/validators/socket"
 import { api } from "@razzia/socket/api"
 import { gameSocketHandlers } from "@razzia/socket/handlers/game"
+import { quizzmasterSocketHandlers } from "@razzia/socket/handlers/quizzmaster"
 import { verifyToken } from "@razzia/socket/services/auth"
 import { DomainError } from "@razzia/socket/services/errors"
 import { setIo } from "@razzia/socket/services/io"
@@ -57,7 +58,10 @@ app.onError((error, c) => {
   )
 })
 
-const socketHandlers: SocketHandler[] = [gameSocketHandlers]
+const socketHandlers: SocketHandler[] = [
+  gameSocketHandlers,
+  quizzmasterSocketHandlers,
+]
 
 const authError = (code: string, message: string) => {
   const error = new Error(message) as Error & { data: { code: string } }

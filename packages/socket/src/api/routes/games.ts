@@ -17,6 +17,7 @@ import { i18nHook } from "@razzia/socket/api/validation"
 import { mintJoinTicket } from "@razzia/socket/services/auth"
 import { getQuizz } from "@razzia/socket/services/config"
 import Game from "@razzia/socket/services/game"
+import { listActiveGames } from "@razzia/socket/services/game/quizzmaster"
 import { getIo } from "@razzia/socket/services/io"
 import Registry from "@razzia/socket/services/registry"
 
@@ -68,6 +69,8 @@ const routes = apiFactory
       return c.json({ settings: game.settings })
     },
   )
+  // Quizzmaster: active games panel on the manager dashboard
+  .get("/", requireManager, (c) => c.json(listActiveGames()))
   .post("/check", zValidator("json", checkGameValidator, i18nHook), (c) => {
     const { inviteCode } = c.req.valid("json")
     const game = Registry.getInstance().getGameByInviteCode(inviteCode)

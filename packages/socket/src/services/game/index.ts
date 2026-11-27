@@ -8,6 +8,11 @@ import type {
 import type { Server, Socket } from "@razzia/common/types/game/socket"
 import { createDefaultGameSettings, EVENTS } from "@razzia/common/constants"
 import {
+  displayRoom,
+  QM_EVENTS,
+  stripClientIds,
+} from "@razzia/common/quizzmaster"
+import {
   STATUS,
   type Status,
   type StatusDataMap,
@@ -30,6 +35,7 @@ class Game {
   readonly gameId: string
   readonly inviteCode: string
   readonly gameMode: QuizzMode
+  readonly subject: string
 
   private _settings: GameSettings = createDefaultGameSettings()
   private _locked = false
@@ -63,6 +69,7 @@ class Game {
     this.gameId = uuid()
     this.inviteCode = createInviteCode()
     this.gameMode = quizz.gameMode
+    this.subject = quizz.subject
     this._manager = {
       id: "",
       clientId: managerClientId,
@@ -153,11 +160,47 @@ class Game {
 
     if (this._manager.id === target) {
       this.managerStatus = statusData
+      // Quizzmaster: big-screen displays follow the manager's view
+      this.io
+        .to(displayRoom(this.gameId))
+        .emit(EVENTS.GAME.STATUS, stripClientIds(statusData))
     } else {
       this.playerStatus.set(target, statusData)
     }
 
     this.io.to(target).emit(EVENTS.GAME.STATUS, statusData)
+  }
+
+  // ── Quizzmaster: display mode, lobby roster, manager takeover ────────────
+
+  addDisplay(socket: Socket) {
+    socket.join(this.gameId)
+    socket.join(displayRoom(this.gameId))
+
+    const status = this.managerStatus ??
+      this.lastBroadcastStatus ?? {
+        name: STATUS.SHOW_ROOM,
+        data: { text: "game:waitingForPlayers", inviteCode: this.inviteCode },
+      }
+
+    socket.emit(QM_EVENTS.DISPLAY_SUCCESS, {
+      gameId: this.gameId,
+      inviteCode: this.inviteCode,
+      subject: this.subject,
+      status: stripClientIds(status),
+      currentQuestion: this.round.getReconnectInfo(),
+      roster: this.playerManager.roster(),
+    })
+    socket.emit(EVENTS.GAME.TOTAL_PLAYERS, this.playerManager.joinedCount())
+  }
+
+  roster() {
+    return this.playerManager.roster()
+  }
+
+  /** Hands the game to another manager session (another device or tab). */
+  transferManager(clientId: string) {
+    this._manager.clientId = clientId
   }
 
   // Player actions

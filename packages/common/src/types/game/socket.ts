@@ -14,6 +14,7 @@ import type {
 import type { Status, StatusDataMap } from "@razzia/common/types/game/status"
 import type { clientEventValidators } from "@razzia/common/validators/socket"
 import { EVENTS } from "@razzia/common/constants"
+import { type LobbyPlayer, QM_EVENTS } from "@razzia/common/quizzmaster"
 
 export interface SocketData {
   clientId: string
@@ -94,6 +95,17 @@ export interface ServerToClientEvents {
     timedOut: boolean
   }) => void
   [EVENTS.MANAGER.LOCK_UPDATED]: (_locked: boolean) => void
+
+  // Quizzmaster events
+  [QM_EVENTS.LOBBY_ROSTER]: (_roster: LobbyPlayer[]) => void
+  [QM_EVENTS.DISPLAY_SUCCESS]: (_data: {
+    gameId: string
+    inviteCode: string
+    subject: string
+    status: { name: Status; data: StatusDataMap[Status] }
+    currentQuestion: GameUpdateQuestion | null
+    roster: LobbyPlayer[]
+  }) => void
 }
 
 type ClientEventValidators = typeof clientEventValidators

@@ -32,6 +32,8 @@ export interface CommonStatusDataMap {
     question: string
     media?: QuestionMedia
     cooldown: number
+    // Quizzmaster: badge from the upstream category
+    category?: string
   }
   SELECT_ANSWER: {
     question: string
@@ -50,12 +52,17 @@ export interface CommonStatusDataMap {
     myPoints: number
     rank: number
     aheadOfMe: string | null
+    // Quizzmaster: streak badge and the right answer on the player's phone
+    streak?: number
+    correctAnswers?: string[]
   }
   WAIT: { text: string }
   FINISHED: {
     subject: string
     top: Array<Pick<Player, "username" | "points">>
     rank?: number
+    // Quizzmaster: full final standings for the podium screen
+    leaderboard?: Array<Pick<Player, "username" | "points">>
   }
   SUMMARY: { subject: string; totalPlayers: number; totalQuestions: number }
 }
@@ -71,6 +78,7 @@ interface ManagerExtraStatus {
     type: QuestionType
     options?: QuestionOptions
     note?: string
+    category?: string
   }
   SHOW_LEADERBOARD: { oldLeaderboard: Player[]; leaderboard: Player[] }
 }

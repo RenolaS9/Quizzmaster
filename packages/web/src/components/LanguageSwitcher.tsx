@@ -7,11 +7,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@razzia/web/components/Select"
+import { markLanguageChosen } from "@razzia/web/features/quizzmaster/utils"
 
 const LANGUAGES = [
   { code: "de", label: "common:language.de" },
   { code: "en", label: "common:language.en" },
   { code: "es", label: "common:language.es" },
+  { code: "fi", label: "quizzmaster:language.fi" },
   { code: "fr", label: "common:language.fr" },
   { code: "it", label: "common:language.it" },
   { code: "ja", label: "common:language.ja" },
@@ -27,7 +29,10 @@ const LanguageSwitcher = () => {
   return (
     <Select
       value={normalizedLanguage}
-      onValueChange={(lang) => i18n.changeLanguage(lang)}
+      onValueChange={(lang) => {
+        markLanguageChosen()
+        void i18n.changeLanguage(lang)
+      }}
     >
       <SelectTrigger
         aria-label={t("common:changeLanguage")}

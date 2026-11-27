@@ -4,6 +4,8 @@ import ReactConfetti from "react-confetti"
 import useSound from "use-sound"
 import type { ManagerStatusDataMap } from "@razzia/common/types/game/status"
 import { SFX } from "@razzia/web/features/game/utils/constants"
+import FinalStandings from "@razzia/web/features/quizzmaster/components/FinalStandings"
+import { confettiColors } from "@razzia/web/features/quizzmaster/utils"
 import useScreenSize from "@razzia/web/hooks/useScreenSize"
 
 interface Props {
@@ -93,7 +95,7 @@ const Medal = ({ rank }: { rank: number }) => {
   )
 }
 
-const Podium = ({ data: { subject, top } }: Props) => {
+const Podium = ({ data: { subject, top, leaderboard } }: Props) => {
   const { apparition, hasSuspense } = usePodiumAnimation(top.length)
 
   const { width, height } = useScreenSize()
@@ -105,6 +107,7 @@ const Podium = ({ data: { subject, top } }: Props) => {
           width={width}
           height={height}
           className="h-full w-full"
+          colors={confettiColors()}
         />
       )}
 
@@ -204,6 +207,7 @@ const Podium = ({ data: { subject, top } }: Props) => {
             </div>
           )}
         </div>
+        <FinalStandings leaderboard={leaderboard} visible={apparition >= 4} />
       </section>
     </>
   )

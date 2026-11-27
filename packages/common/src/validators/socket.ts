@@ -1,5 +1,6 @@
 import { z } from "zod"
 import { EVENTS, MAX_ANSWERS } from "@razzia/common/constants"
+import { QM_EVENTS } from "@razzia/common/quizzmaster"
 
 const gameMessageValidator = z.object({ gameId: z.string().min(1) })
 
@@ -25,4 +26,7 @@ export const clientEventValidators = {
   [EVENTS.PLAYER.SELECTED_ANSWER]: gameMessageValidator.extend({
     data: z.object({ answerKeys: answerKeysValidator }),
   }),
+  // Quizzmaster
+  [QM_EVENTS.DISPLAY_JOIN]: z.object({ inviteCode: z.string().min(1).max(16) }),
+  [QM_EVENTS.LOBBY_REQUEST]: gameMessageValidator,
 }

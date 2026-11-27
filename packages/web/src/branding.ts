@@ -9,6 +9,8 @@ const brandingSchema = z.object({
   logo: z.string().optional(),
   favicon: z.string().optional(),
   background: z.string().optional(),
+  // Quizzmaster: default UI language, e.g. "fi"
+  language: z.string().optional(),
 })
 
 export type BrandingTheme = z.infer<typeof brandingSchema>

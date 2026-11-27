@@ -1,0 +1,33 @@
+{
+  "language": {
+    "fi": "Suomi - suomi"
+  },
+  "managerLink": "pelinjohtaja →",
+  "streak": {
+    "inARow": "{{n}}x peräkkäin! 🔥",
+    "amazing": "Häkellyttävää! 🔥🔥",
+    "onFire": "Tulessa! 🔥🔥🔥",
+    "badge": "🔥 {{n}}x putki!"
+  },
+  "result": {
+    "correctAnswer": "Oikea vastaus"
+  },
+  "lobby": {
+    "present": "Pelaajia paikalla — {{n}}",
+    "roster": "Pelaajat aulassa"
+  },
+  "podium": {
+    "standings": "Lopputulokset"
+  },
+  "display": {
+    "open": "Näyttötila",
+    "pinLabel": "Näyttötila — syötä PIN-koodi"
+  },
+  "activeGames": {
+    "tab": "Käynnissä",
+    "empty": "Ei käynnissä olevia pelejä",
+    "started": "käynnissä",
+    "lobby": "aulassa",
+    "control": "Ohjaa"
+  }
+}
