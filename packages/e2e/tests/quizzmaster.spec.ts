@@ -196,6 +196,12 @@ test("controls a running game from another device", async ({
 
   // The laptop hands over: it is sent back to the dashboard
   await expect(laptop).toHaveURL(/\/manager\/config$/u)
+
+  // ...and leaving does not close the lobby the phone now runs
+  const player = await newPage()
+
+  await joinGame(player, pin, "Late")
+  await expect(phone.getByText("Late")).toBeVisible()
 })
 
 test("starts in the branded default language", async ({ page }) => {
