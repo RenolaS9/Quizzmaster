@@ -16,8 +16,8 @@ describe("splitCategory", () => {
   })
 
   it.each([
-    "TOTTA VAI TARUA? Luule on lentänyt helikopterilla.",
-    "BONUS - Juhlavieraat vs. Luule: Kahvi vai tee?",
+    "TOTTA VAI TARUA? Kuu on juustoa.",
+    "BONUS - Vieraat vs. isäntä: Kahvi vai tee?",
     "Who invented the telephone?",
     "A: single letter is not a category",
     "Trivia: mixed case is not a category",
