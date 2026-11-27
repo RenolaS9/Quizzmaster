@@ -5,6 +5,7 @@ import ResultModalHeader from "@razzia/web/features/manager/components/ResultMod
 import ResultModalStats from "@razzia/web/features/manager/components/ResultModal/ResultModalStats"
 import ResultModalTable from "@razzia/web/features/manager/components/ResultModal/ResultModalTable"
 import { ResultModalProvider } from "@razzia/web/features/manager/contexts/result-modal-context"
+import ResultStandings from "@razzia/web/features/quizzmaster/components/ResultStandings"
 
 interface Props {
   result: GameResult
@@ -23,14 +24,18 @@ const ResultModal = ({ result, onClose }: Props) => {
   return (
     <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/50 p-4">
       <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl bg-background shadow-2xl">
-        <ResultModalProvider result={result} onClose={onClose}>
-          <ResultModalHeader />
-          <ResultModalAnswers />
-          <ResultModalStats />
-          <div className="min-h-0 flex-1 overflow-y-auto">
-            <ResultModalTable />
-          </div>
-        </ResultModalProvider>
+        {result.questions.length === 0 ? (
+          <ResultStandings result={result} onClose={onClose} />
+        ) : (
+          <ResultModalProvider result={result} onClose={onClose}>
+            <ResultModalHeader />
+            <ResultModalAnswers />
+            <ResultModalStats />
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <ResultModalTable />
+            </div>
+          </ResultModalProvider>
+        )}
       </div>
     </div>
   )

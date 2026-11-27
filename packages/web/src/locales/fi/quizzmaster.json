@@ -9,7 +9,8 @@
     "onFire": "🔥🔥🔥 Tulessa! {{n}}x putki"
   },
   "result": {
-    "correctAnswer": "Oikea vastaus"
+    "correctAnswer": "Oikea vastaus",
+    "standingsOnly": "Vanhan Quizzmasterin peli: vain lopputulokset tallessa."
   },
   "lobby": {
     "present": "Pelaajia paikalla — {{n}}",

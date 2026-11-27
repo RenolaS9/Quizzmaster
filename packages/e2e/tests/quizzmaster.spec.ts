@@ -8,6 +8,7 @@ import {
   startGame,
 } from "@razzia/e2e/utils/manager"
 import { answer, joinGame } from "@razzia/e2e/utils/player"
+import { seedResult } from "@razzia/e2e/utils/results"
 
 const roster = (page: import("@playwright/test").Page) =>
   page.getByRole("list", { name: t("quizzmaster:lobby.roster") })
@@ -205,4 +206,49 @@ test("starts in the branded default language", async ({ page }) => {
   await page.goto("/")
 
   await expect(page.getByRole("link", { name: "pelinjohtaja →" })).toBeVisible()
+})
+
+test("shows the standings of a game migrated from the old fork", async ({
+  page: manager,
+}) => {
+  const subject = `Migrated result ${Date.now()}`
+
+  seedResult({
+    gameMode: "quiz",
+    subject,
+    players: [
+      { username: "Alice", points: 1500, rank: 1 },
+      { username: "Bob", points: 900, rank: 2 },
+    ],
+    questions: [],
+  })
+
+  await loginManager(manager)
+  await manager
+    .getByRole("button", { name: t("manager:tabs.results"), exact: true })
+    .click()
+  await manager.getByRole("button", { name: new RegExp(subject, "u") }).click()
+
+  const standings = manager.getByRole("list", {
+    name: t("quizzmaster:podium.standings"),
+  })
+
+  await expect(standings.getByText("#2 Bob")).toBeVisible()
+  await expect(
+    manager.getByText(t("quizzmaster:result.standingsOnly")),
+  ).toBeVisible()
+})
+
+test("hides the display link while the room is locked", async ({
+  page: manager,
+}) => {
+  await createGame(manager, QM_SHORT_QUIZZ)
+
+  const link = manager.getByRole("link", {
+    name: t("quizzmaster:display.open"),
+  })
+
+  await expect(link).toBeVisible()
+  await manager.getByRole("button", { name: t("game:lock.lock") }).click()
+  await expect(link).toHaveCount(0)
 })

@@ -9,7 +9,8 @@
     "onFire": "🔥🔥🔥 On fire! {{n}} in a row"
   },
   "result": {
-    "correctAnswer": "Correct answer"
+    "correctAnswer": "Correct answer",
+    "standingsOnly": "Played on the old Quizzmaster: only the final standings were kept."
   },
   "lobby": {
     "present": "Players here — {{n}}",
