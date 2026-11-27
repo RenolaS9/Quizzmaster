@@ -1,0 +1,13 @@
+{
+  "appName": "Quizzmaster",
+  "language": "fi",
+  "colors": {
+    "primary": "#4f46e5",
+    "secondary": "#1e1b4b",
+    "correct": "#16a34a"
+  },
+  "answerColors": ["#b91c1c", "#1d4ed8", "#b45309", "#15803d"],
+  "logo": "/branding/logo.svg",
+  "favicon": "/branding/favicon.svg",
+  "background": "/branding/background.svg"
+}
